@@ -402,66 +402,36 @@ public class Board {
 		}
 	}
 	
+	public Card getSolutionCard(CardType ct, ArrayList<Card> cards) { 
+		for(Card c : cards) {
+			if(c.getCardType().equals(ct)) {
+				return c;
+			}
+		}
+		return null;
+	}
+	
 	public void dealCards(Set<Card> cards) { 
 		//make a deck for different functionality like shuffling for extra randomness
 		ArrayList<Card> cardDeck = new ArrayList<Card>();
 		for (Card c :cards) {
 			cardDeck.add(c);
 		}
+		
 		Collections.shuffle(cardDeck);
-		int rCount, pCount, wCount; 
-		rCount = pCount = wCount = 0;
 		Card room, person, weapon;
 		room = person = weapon = new Card();
-		//getting the room card
-		int randomNum = (int)(Math.random() * cardDeck.size());
-		while(rCount < 1) {
-			Card rCandidate = cardDeck.get(randomNum);
-			if(rCandidate.getCardType() == CardType.ROOM) {
-				room = rCandidate;
-				cardDeck.remove(rCandidate);
-				rCount = 1;
-			}
-			else { 
-				randomNum = (int)(Math.random() * cardDeck.size());
-			}
-			
-			//getting person
-			
-		}
+		//getting the solution cards with the new helper function
+		room = getSolutionCard(CardType.ROOM, cardDeck);
+		weapon = getSolutionCard(CardType.WEAPON, cardDeck);
+		person = getSolutionCard(CardType.PERSON, cardDeck);
 		
-		while(pCount < 1) {
-			randomNum = (int)(Math.random() * cardDeck.size());
-			Card pCandidate = cardDeck.get(randomNum);
-			if(pCandidate.getCardType() == CardType.PERSON) {
-				person = pCandidate;
-				cardDeck.remove(pCandidate);
-				pCount = 1;
-			}
-			
-			else { 
-				randomNum = (int)(Math.random() * cardDeck.size());
-			}
-	}
-		while(wCount < 1) {
-			randomNum = (int)(Math.random() * cardDeck.size());
-			Card wCandidate = cardDeck.get(randomNum);
-			if(wCandidate.getCardType() == CardType.WEAPON) {
-				weapon = wCandidate;
-				cardDeck.remove(wCandidate);
-				wCount = 1;
-			}
-			
-			else { 
-				randomNum = (int)(Math.random() * cardDeck.size());
-			}
-			
-		}
-		
+		//create solution with selected cards
 		theAnswer = new Solution(room, person, weapon);
 		
 		Set<Player> playerList = getPlayers();
 		
+		//dealing cards and popping them off the deck to ensure that no person has repeats/same cards as another
 		while(!cardDeck.isEmpty()) {
 			for(Player p : playerList) {
 				if (cardDeck.isEmpty()) {
