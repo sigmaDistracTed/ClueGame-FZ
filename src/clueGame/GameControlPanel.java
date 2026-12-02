@@ -21,27 +21,30 @@ public class GameControlPanel extends JPanel {
     private final JButton next = new JButton("Next Turn");
 
     public GameControlPanel(PlayersPanel players) {
-        this.players = players;
+        this.players = players; //ensuring sprite matches current turn listed
         setLayout(new GridLayout(2, 1));
 
+        //textbox displaying the character turn 
         JPanel turns = new JPanel();
         turns.add(new JLabel("Who's turn is it?"));
         nameTF.setEditable(false);
         turns.add(nameTF);
 
+        //textbox displaying dice roll value
         JPanel rollPanel = new JPanel();
         rollPanel.add(new JLabel("Roll"));
         rollTF.setEditable(false);
         rollPanel.add(rollTF);
         rollPanel.add(moveStatus);
 
+        //button for making an accusation -> will eventually call modal box 
         JButton makeAccusation = new JButton("Make Accusation");
         makeAccusation.setEnabled(false);
         next.setEnabled(false);
         next.addActionListener(e -> {
-            if (!board.advanceTurn()) {
+            if (!board.advanceTurn()) { //brings up error box if turn isn't done
                 JOptionPane.showMessageDialog(this, "Please finish your turn.");
-                return;
+                return; 
             }
             showCurrentTurn();
         });
@@ -52,7 +55,8 @@ public class GameControlPanel extends JPanel {
         topHalf.add(makeAccusation);
         topHalf.add(next);
         add(topHalf);
-
+        
+        //textbox for handling guesses, when making suggestions/accusations
         JPanel guessPanel = new JPanel(new GridLayout(1, 1));
         guessPanel.setBorder(BorderFactory.createTitledBorder("Guess"));
         guessPanel.setName("Guess");
@@ -69,7 +73,7 @@ public class GameControlPanel extends JPanel {
         add(bottomHalf);
     }
 
-    void startGame() {
+    void startGame() { //loads in turns
         board.startTurns();
         next.setEnabled(true);
         showCurrentTurn();
@@ -79,9 +83,10 @@ public class GameControlPanel extends JPanel {
         Player player = board.getCurrentPlayer();
         Color color = player.getColor();
         
+        //sets background to each player's corresponding color
         nameTF.setText(player.getName());
         nameTF.setBackground(color);
-        nameTF.setForeground(Color.BLACK.equals(color) ? Color.WHITE : Color.BLACK);
+        nameTF.setForeground(Color.BLACK.equals(color) ? Color.WHITE : Color.BLACK); //for the case of Night, sets text to white
         rollTF.setText(String.valueOf(board.getCurrentRoll()));
 
         if (board.isMoveBlocked()) {
