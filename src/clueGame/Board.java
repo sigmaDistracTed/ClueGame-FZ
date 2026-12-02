@@ -117,11 +117,11 @@ public class Board {
 						String color = info[2].trim();
 						int row = Integer.parseInt(info[3].trim());
 						int col = Integer.parseInt(info[4].trim());
-						if(randomNum == playerNum) {
+						if(randomNum == playerNum) { //if our random number is equal to the current player count, that player is the human
 							HumanPlayer huP = new HumanPlayer(playerName, color, row, col);
 							players.add(huP);
 						}
-						else { 
+						else { //otherwise, computer player
 							ComputerPlayer coP = new ComputerPlayer(playerName, color, row, col);
 							players.add(coP);
 						}
@@ -402,6 +402,7 @@ public class Board {
 		}
 	}
 	
+	//goes through the card deck and returns the first card of that type for the solution
 	public Card getSolutionCard(CardType ct, ArrayList<Card> cards) { 
 		for(Card c : cards) {
 			if(c.getCardType().equals(ct)) {
@@ -411,6 +412,7 @@ public class Board {
 		return null;
 	}
 	
+	//deals cards to all the players
 	public void dealCards(Set<Card> cards) { 
 		//make a deck for different functionality like shuffling for extra randomness
 		ArrayList<Card> cardDeck = new ArrayList<Card>();
@@ -455,7 +457,7 @@ public class Board {
 	public Card handleSuggestion(Player suggesting, Set<Player> playerList, Card room, Card person, Card weapon) {
 		for(Player p : playerList) {
 			if(p == suggesting) {
-				continue; //or continue? 
+				continue; //passes on to ensure suggestions show cards for other players only 
 			}
 			Set<Card> playerHand = p.getHand();
 			for(Card c : playerHand) { 
@@ -531,7 +533,7 @@ public class Board {
 		this.grid = grid;
 	}
 	
-	//use this multiple times, might as well make it its own thing #refactoring #noCodeSmellsHere
+	//use this multiple times, might as well make it its own thing 
 	public Player getHumanPlayer() {
 		for(Player p : players) {
 			if(p instanceof HumanPlayer) { 
