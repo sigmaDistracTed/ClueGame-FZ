@@ -347,7 +347,7 @@ public class Board {
 			}
 			targets.clear();
 		}
-		player.setTurnFinished(targets.isEmpty());
+		player.setTurnFinished(targets.isEmpty()); //if targets are empty, move is done
 	}
 
 	// Returns true if the human player successfully moved

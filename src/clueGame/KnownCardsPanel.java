@@ -38,14 +38,10 @@ public class KnownCardsPanel extends JPanel {
 		setBorder(BorderFactory.createTitledBorder("Known Cards"));
 		((TitledBorder) getBorder()).setTitleFont(getFont().deriveFont(Font.BOLD));
 		((TitledBorder) getBorder()).setTitleJustification(TitledBorder.CENTER);
-
-		// Find the human player
-		for (Player player : Board.getInstance().getPlayers()) {
-			if (player instanceof HumanPlayer) {
-				huP = player;
-				break;
-			}
-		}
+		
+		//replaced loop with a function call
+		huP = Board.getInstance().getHumanPlayer();
+		
 
 		// Create category panels
 		peoplePanel = new JPanel(new GridBagLayout());
@@ -82,7 +78,7 @@ public class KnownCardsPanel extends JPanel {
 			Color hupC = huP.getColor();
 			if(hupC.equals(Color.decode("#000000"))) {
 				field.setForeground(Color.white);
-			}
+			} //text is white if human is playing as Night, otherwise its black 
 			else { 
 				field.setForeground(Color.BLACK);
 			}
