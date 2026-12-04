@@ -1,5 +1,7 @@
 package clueGame;
 
+import java.util.Comparator;
+
 public class Card {
     private String cardName;
     private CardType ct;
@@ -47,5 +49,6 @@ public class Card {
     public String toString() { 
     	return (this.cardName + " " + this.ct);
     }
+    
 
 }

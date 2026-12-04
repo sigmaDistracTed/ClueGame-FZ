@@ -469,6 +469,9 @@ public class Board {
 					return c;
 				}
 			}
+			if(suggesting.equals(getHumanPlayer())) {
+				GameControlPanel.setGuessResult("No one can disprove your suggestion.");
+			}
 		}
 		return null;
 	}

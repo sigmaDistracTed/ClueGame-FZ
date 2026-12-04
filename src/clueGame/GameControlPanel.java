@@ -17,7 +17,7 @@ public class GameControlPanel extends JPanel {
     private final JTextField rollTF = new JTextField(2);
     private final JLabel moveStatus = new JLabel();
     private final JTextField guessField = new JTextField("No Guess!");
-    private final JTextField guessResultField = new JTextField("So you have nothing?");
+    private final static JTextField guessResultField = new JTextField("So you have nothing?");
     private final JButton next = new JButton("Next Turn");
 
     public GameControlPanel(PlayersPanel players) {
@@ -116,7 +116,7 @@ public class GameControlPanel extends JPanel {
         guessField.setText("No guess");
     }
 
-    public void setGuessResult(String card) {
+    public static void setGuessResult(String card) {
         guessResultField.setText(card);
     }
 

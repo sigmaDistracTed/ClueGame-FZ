@@ -1,8 +1,12 @@
 package clueGame;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+
+import clueGame.Card.CustomComparator;
+
 import java.util.Random;
 
 public class ComputerPlayer extends Player {
@@ -47,6 +51,48 @@ public class ComputerPlayer extends Player {
         int weaponsRandom = rand.nextInt(weapons.size());
 
         return new Solution(room, people.get(personRand), weapons.get(weaponsRandom));
+    }
+    
+    public Solution makeAccusation() {
+    	Board board = Board.getInstance();
+    	Card rAcc = new Card(); 
+    	Card pAcc = new Card();
+    	Card wAcc = new Card();
+    	
+    	//allowing for easier sorting functionality 
+    	ArrayList<Card> allCards = new ArrayList<Card>();
+    	ArrayList<Card> seen = new ArrayList<Card>();
+    	for(Card c : board.getCards()) { 
+    		allCards.add(c);
+    	}
+    	for(Card c : getSeen()) { 
+    		seen.add(c);
+    	}
+ 
+    	//sorting alphabetically for ease of picking later
+    	Collections.sort(allCards, (o1, o2) -> o1.getCardName().compareTo(o2.getCardName()));
+    	Collections.sort(seen, (o1, o2) -> o1.getCardName().compareTo(o2.getCardName()));
+    	
+    	for (int i = 0; i < allCards.size(); i++) { 
+    		Card c = allCards.get(i);
+    		if(c.equals(seen.get(i))){
+    			switch (c.getCardType()) {
+	    			case CardType.ROOM:
+	    				rAcc = c;
+	    				break;
+	    			case CardType.WEAPON:
+	    				wAcc = c;
+	    				break;
+	    			case CardType.PERSON:
+	    				pAcc = c;
+	    				break;
+					default:
+						break; 
+    			}
+    		}
+    		return new Solution(rAcc, pAcc, wAcc);
+    	}
+    	return null; 
     }
 
     public BoardCell selectTarget() {
