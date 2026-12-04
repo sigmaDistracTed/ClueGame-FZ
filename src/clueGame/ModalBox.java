@@ -1,13 +1,16 @@
 package clueGame;
 
 import java.awt.BorderLayout;
+import java.awt.GridLayout;
 import java.util.ArrayList;
 
+import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
+import javax.swing.border.EtchedBorder;
 
 public class ModalBox extends JDialog {
 	/* if suggestion: 
@@ -23,6 +26,12 @@ public class ModalBox extends JDialog {
 	
 	public ModalBox(boolean isSuggestion, String roomName) { 
 		box = new JDialog();
+		setModal(true);
+		setLayout(new GridLayout(4, 2));
+		setSize(950, 180);
+		
+		board.setConfigFiles("ClueLayout.csv", "ClueSetup.txt");
+		board.initialize();
 		
 		int size = board.getCards().size(); 
 		
@@ -45,7 +54,7 @@ public class ModalBox extends JDialog {
 					break;
 				case ROOM:
 					rooms[ridx] = c.getCardName();
-					widx++;
+					ridx++;
 					break;
 				default:
 					break;
@@ -53,24 +62,14 @@ public class ModalBox extends JDialog {
 			
 			
 			
+			
+			
 		}
 		
 		if(isSuggestion) {
-			String message = JOptionPane.showInputDialog("Make your suggestion!");
+			setTitle("Make your accusation!");
 			JTextField room = new JTextField(roomName);
 			room.setEditable(false);
-			JOptionPane person = new JOptionPane(people);
-			JOptionPane weapon = new JOptionPane(weapons);
-			
-			add(room);
-			add(person);
-			add(weapon);
-	
-		}
-		
-		else { //accusation 
-			String message = JOptionPane.showInputDialog("Make your accusation!");
-			JComboBox<String> room = new JComboBox<>(rooms);
 			JComboBox<String> person = new JComboBox<>(people);
 			JComboBox<String> weapon = new JComboBox<>(weapons);
 			
@@ -78,24 +77,59 @@ public class ModalBox extends JDialog {
 			add(person);
 			add(weapon);
 			
+			
+	
 		}
+		
+		else if(!isSuggestion) { //accusation 
+			setTitle("Make your accusation!");
+			JComboBox<String> room = new JComboBox<>(rooms);
+			JComboBox<String> person = new JComboBox<>(people);
+			JComboBox<String> weapon = new JComboBox<>(weapons);
+			
+			room.setBorder(new EtchedBorder());
+			person.setBorder(new EtchedBorder());
+			weapon.setBorder(new EtchedBorder());
+			
+			room.setSelectedIndex(0);
+			person.setSelectedIndex(0);
+			weapon.setSelectedIndex(0);
+			
+		//	room.addActionListener(rooms);
+			
+			add(room);
+			add(person);
+			add(weapon);
+			
+		}
+		
+		JButton confirm = new JButton("Confirm");
+		JButton cancel = new JButton("Cancel");
+		add(confirm);
+		add(cancel);
+		
 		
 		
 		
 	}
 	
 	
+	
 	public static void main(String[] args) {
 			
-			ModalBox md = new ModalBox(false, "Alchemy Lab");  // create the panel
 		
-			JFrame frame = new JFrame("modal box"); 
+			
+			ModalBox md = new ModalBox(true, "Alchemy Lab");
+			// create the panel
+			md.setVisible(true);
+			
+		/*	JFrame frame = new JFrame("modal box"); 
 			frame.add(md, BorderLayout.WEST);// create the frame 
 			
 			//dont set content pane
 			frame.setSize(950, 180);  // size the frame
 			frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // allow it to close
-			frame.setVisible(true); 
+			frame.setVisible(true);  */
 	}
 	
 	
