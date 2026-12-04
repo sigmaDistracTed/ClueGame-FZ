@@ -459,9 +459,13 @@ public class Board {
 			if(p == suggesting) {
 				continue; //passes on to ensure suggestions show cards for other players only 
 			}
+			
 			Set<Card> playerHand = p.getHand();
 			for(Card c : playerHand) { 
 				if(c == room || c == person || c == weapon) {
+					if(suggesting.equals(getHumanPlayer())) {
+						GameControlPanel.setGuessResult("Suggestion disproven by " + p.getName() + "with" + c.getCardName());
+					}
 					return c;
 				}
 			}
