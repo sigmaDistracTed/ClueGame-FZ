@@ -2,17 +2,21 @@ package clueGame;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.border.EtchedBorder;
 
-public class ModalBox extends JDialog {
+public class ModalBox extends JDialog implements ActionListener {
 	/* if suggestion: 
 	 * room = get room 
 	 * person and weapon are whatever
@@ -67,15 +71,49 @@ public class ModalBox extends JDialog {
 		}
 		
 		if(isSuggestion) {
-			setTitle("Make your accusation!");
-			JTextField room = new JTextField(roomName);
-			room.setEditable(false);
+			setTitle("Make your suggestion!");
+			//person
+			JPanel pBox = new JPanel(new GridLayout(1, 2));
+			JLabel pLabel = new JLabel("Was it...");
 			JComboBox<String> person = new JComboBox<>(people);
-			JComboBox<String> weapon = new JComboBox<>(weapons);
+			pBox.add(pLabel);
+			pBox.add(person);
 			
-			add(room);
-			add(person);
-			add(weapon);
+			//weapon
+			JPanel wBox = new JPanel(new GridLayout(1, 2));
+			JLabel wLabel = new JLabel("With the...");
+			JComboBox<String> weapon = new JComboBox<>(weapons);
+			wBox.add(wLabel);
+			wBox.add(weapon);
+			
+			//room
+			JPanel roomBox = new JPanel(new GridLayout(1, 2)); 
+			JTextField room = new JTextField(roomName);
+			JLabel roomLabel = new JLabel("In the...");
+			room.setEditable(false);
+			roomBox.add(roomLabel);
+			roomBox.add(room);
+			
+			room.setBorder(new EtchedBorder());
+			person.setBorder(new EtchedBorder());
+			weapon.setBorder(new EtchedBorder());
+			
+			
+			person.setSelectedIndex(0);
+			weapon.setSelectedIndex(0);
+			
+			JButton confirm = new JButton("Confirm");
+			JButton cancel = new JButton("Cancel");
+			cancel.setEnabled(false);
+			
+			add(pBox, BorderLayout.NORTH);
+			add(wBox, BorderLayout.NORTH);
+			add(roomBox, BorderLayout.NORTH); //idk how to order it to make it look pretty yet
+			
+			
+			add(confirm, BorderLayout.SOUTH);
+			add(cancel, BorderLayout.SOUTH);
+			
 			
 			
 	
@@ -83,9 +121,25 @@ public class ModalBox extends JDialog {
 		
 		else if(!isSuggestion) { //accusation 
 			setTitle("Make your accusation!");
-			JComboBox<String> room = new JComboBox<>(rooms);
+			JPanel pBox = new JPanel(new GridLayout(1, 2));
+			JLabel pLabel = new JLabel("It was...");
 			JComboBox<String> person = new JComboBox<>(people);
+			pBox.add(pLabel);
+			pBox.add(person);
+			
+			//weapon
+			JPanel wBox = new JPanel(new GridLayout(1, 2));
+			JLabel wLabel = new JLabel("With the...");
 			JComboBox<String> weapon = new JComboBox<>(weapons);
+			wBox.add(wLabel);
+			wBox.add(weapon);
+			
+			//room
+			JPanel roomBox = new JPanel(new GridLayout(1, 2)); 
+			JLabel roomLabel = new JLabel("In the...");
+			JComboBox<String> room = new JComboBox<>(rooms);
+			roomBox.add(roomLabel);
+			roomBox.add(room);
 			
 			room.setBorder(new EtchedBorder());
 			person.setBorder(new EtchedBorder());
@@ -95,23 +149,34 @@ public class ModalBox extends JDialog {
 			person.setSelectedIndex(0);
 			weapon.setSelectedIndex(0);
 			
-		//	room.addActionListener(rooms);
+			JButton confirm = new JButton("Confirm");
+			JButton cancel = new JButton("Cancel");
 			
-			add(room);
-			add(person);
-			add(weapon);
+			
+			add(pBox, BorderLayout.NORTH);
+			add(wBox, BorderLayout.NORTH);
+			add(roomBox, BorderLayout.NORTH); //idk how to order it to make it look pretty yet
+			
+			
+			add(confirm, BorderLayout.SOUTH);
+			add(cancel, BorderLayout.SOUTH);
+			
+			
 			
 		}
 		
-		JButton confirm = new JButton("Confirm");
-		JButton cancel = new JButton("Cancel");
-		add(confirm);
-		add(cancel);
 		
 		
 		
 		
+		
+	
 	}
+	
+	@Override
+	public void actionPerformed(ActionEvent e) { 
+	   
+	  } 
 	
 	
 	
@@ -119,7 +184,7 @@ public class ModalBox extends JDialog {
 			
 		
 			
-			ModalBox md = new ModalBox(true, "Alchemy Lab");
+			ModalBox md = new ModalBox(false, "Alchemy Lab");
 			// create the panel
 			md.setVisible(true);
 			
