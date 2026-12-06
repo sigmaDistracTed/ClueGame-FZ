@@ -27,8 +27,18 @@ public class ModalBox extends JDialog implements ActionListener {
 	
 	private JDialog box; 
 	private static Board board = Board.getInstance();
+	private JComboBox<String> room;
+	private JComboBox<String> weapon; 
+	private JComboBox<String> person;
+	private boolean suggestion; 
+	private String roomName; 
+	
 	
 	public ModalBox(boolean isSuggestion, String roomName) { 
+		//so I can pass it into the combo getting results
+		this.suggestion = isSuggestion; 
+		this.roomName = roomName; 
+		
 		box = new JDialog();
 		setModal(true);
 		setLayout(new GridLayout(4, 2));
@@ -75,14 +85,14 @@ public class ModalBox extends JDialog implements ActionListener {
 			//person
 			JPanel pBox = new JPanel(new GridLayout(1, 2));
 			JLabel pLabel = new JLabel("Was it...");
-			JComboBox<String> person = new JComboBox<>(people);
+			person = new JComboBox<>(people);
 			pBox.add(pLabel);
 			pBox.add(person);
 			
 			//weapon
 			JPanel wBox = new JPanel(new GridLayout(1, 2));
 			JLabel wLabel = new JLabel("With the...");
-			JComboBox<String> weapon = new JComboBox<>(weapons);
+			weapon = new JComboBox<>(weapons);
 			wBox.add(wLabel);
 			wBox.add(weapon);
 			
@@ -103,6 +113,7 @@ public class ModalBox extends JDialog implements ActionListener {
 			weapon.setSelectedIndex(0);
 			
 			JButton confirm = new JButton("Confirm");
+			confirm.addActionListener(new ButtonListener());
 			JButton cancel = new JButton("Cancel");
 			cancel.setEnabled(false);
 			
@@ -123,21 +134,21 @@ public class ModalBox extends JDialog implements ActionListener {
 			setTitle("Make your accusation!");
 			JPanel pBox = new JPanel(new GridLayout(1, 2));
 			JLabel pLabel = new JLabel("It was...");
-			JComboBox<String> person = new JComboBox<>(people);
+			person = new JComboBox<>(people);
 			pBox.add(pLabel);
 			pBox.add(person);
 			
 			//weapon
 			JPanel wBox = new JPanel(new GridLayout(1, 2));
 			JLabel wLabel = new JLabel("With the...");
-			JComboBox<String> weapon = new JComboBox<>(weapons);
+			weapon = new JComboBox<>(weapons);
 			wBox.add(wLabel);
 			wBox.add(weapon);
 			
 			//room
 			JPanel roomBox = new JPanel(new GridLayout(1, 2)); 
 			JLabel roomLabel = new JLabel("In the...");
-			JComboBox<String> room = new JComboBox<>(rooms);
+			room = new JComboBox<>(rooms);
 			roomBox.add(roomLabel);
 			roomBox.add(room);
 			
@@ -167,16 +178,63 @@ public class ModalBox extends JDialog implements ActionListener {
 		
 		
 		
-		
-		
-		
 	
 	}
 	
-	@Override
-	public void actionPerformed(ActionEvent e) { 
-	   
-	  } 
+	private class ButtonListener implements ActionListener {
+		@Override
+		public void actionPerformed(ActionEvent e) {
+
+			if(suggestion) { 
+				Object p = person.getSelectedItem();
+				Object w = weapon.getSelectedItem();
+				Object r = roomName;
+				//idk if there's a more elegant way to do it but we gotta convert string to card so 
+				Card pCard = new Card(); 
+				Card rCard = new Card(); 
+				Card wCard = new Card();
+				for (Card c : board.getCards()) {
+					if (c.getCardName().equals(r)){
+						rCard = c;
+					}
+					else if (c.getCardName().equals(w)){
+						wCard = c;
+					}
+					
+					else if (c.getCardName().equals(p)){
+						pCard = c;
+					}
+					
+				}
+				board.handleSuggestion(board.getHumanPlayer(), board.getPlayers(), rCard, pCard, wCard);
+			}
+			else { 
+				Object p = person.getSelectedItem();
+				Object w = weapon.getSelectedItem();
+				Object r = room.getSelectedItem();
+				//idk if there's a more elegant way to do it but we gotta convert string to card so 
+				Card pCard = new Card(); 
+				Card rCard = new Card(); 
+				Card wCard = new Card();
+				for (Card c : board.getCards()) {
+					if (c.getCardName().equals(r)){
+						rCard = c;
+					}
+					else if (c.getCardName().equals(w)){
+						wCard = c;
+					}
+					
+					else if (c.getCardName().equals(p)){
+						pCard = c;
+					}
+				boolean win = board.checkAccusation(rCard, pCard, wCard);
+				//handle win logic
+			}
+			 
+		}
+		
+		
+		}
 	
 	
 	
