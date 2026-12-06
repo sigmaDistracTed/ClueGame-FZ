@@ -1,0 +1,5 @@
+Alexandra Field
+
+Began working on code for displaying a modal dialogue box by making arrays for all 
+the types of cards and adding them to j combo boxes, with a boolean statement for them being 
+for suggestions or accusations 
