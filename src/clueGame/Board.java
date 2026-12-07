@@ -463,6 +463,7 @@ public class Board {
 			Set<Card> playerHand = p.getHand();
 			for(Card c : playerHand) { 
 				if(c == room || c == person || c == weapon) {
+					suggesting.updateSeen(c);
 					if(suggesting.equals(getHumanPlayer())) {
 						GameControlPanel.setGuessResult("Suggestion disproven by " + p.getName() + "with" + c.getCardName());
 					}

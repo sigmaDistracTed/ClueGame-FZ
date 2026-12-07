@@ -1,6 +1,6 @@
 package clueGame;
 
-import java.util.Comparator;
+//import java.util.Comparator;
 
 public class Card {
     private String cardName;

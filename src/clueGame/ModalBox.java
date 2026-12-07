@@ -16,7 +16,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.border.EtchedBorder;
 
-public class ModalBox extends JDialog implements ActionListener {
+public class ModalBox extends JDialog {
 	/* if suggestion: 
 	 * room = get room 
 	 * person and weapon are whatever
@@ -25,7 +25,6 @@ public class ModalBox extends JDialog implements ActionListener {
 	 * everything is whatever
 	 */
 	
-	private JDialog box; 
 	private static Board board = Board.getInstance();
 	private JComboBox<String> room;
 	private JComboBox<String> weapon; 
@@ -39,13 +38,10 @@ public class ModalBox extends JDialog implements ActionListener {
 		this.suggestion = isSuggestion; 
 		this.roomName = roomName; 
 		
-		box = new JDialog();
 		setModal(true);
+		setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 		setLayout(new GridLayout(4, 2));
 		setSize(950, 180);
-		
-		board.setConfigFiles("ClueLayout.csv", "ClueSetup.txt");
-		board.initialize();
 		
 		int size = board.getCards().size(); 
 		
@@ -207,6 +203,7 @@ public class ModalBox extends JDialog implements ActionListener {
 					
 				}
 				board.handleSuggestion(board.getHumanPlayer(), board.getPlayers(), rCard, pCard, wCard);
+				dispose();
 			}
 			else { 
 				Object p = person.getSelectedItem();
@@ -254,9 +251,8 @@ public class ModalBox extends JDialog implements ActionListener {
 	
 	
 	public static void main(String[] args) {
-			
-		
-			
+			board.setConfigFiles("ClueLayout.csv", "ClueSetup.txt");
+			board.initialize();
 			ModalBox md = new ModalBox(false, "Alchemy Lab");
 			// create the panel
 			md.setVisible(true);

@@ -99,14 +99,23 @@ public class BoardPanel extends JPanel {
     public class CellListener extends MouseAdapter {
         @Override
         public void mouseClicked(MouseEvent event) {
+            BoardCell cell = getClickedCell(event);
+
             if (!board.isWaitingForHumanMove()) {
                 return;
             }
-            if (!board.moveHumanPlayer(getClickedCell(event))) {
+            if (!board.moveHumanPlayer(cell)) {
                 JOptionPane.showMessageDialog(BoardPanel.this, "Please select a highlighted target.");
                 return;
             }
+
             repaint();
+            if (cell.isRoomCenter()) {
+                String roomName = board.getRoom(cell).getName();
+                ModalBox suggestionBox = new ModalBox(true, roomName);
+                suggestionBox.setLocationRelativeTo(BoardPanel.this);
+                suggestionBox.setVisible(true);
+            }
         }
     }
 
