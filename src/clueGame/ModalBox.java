@@ -227,20 +227,21 @@ public class ModalBox extends JDialog implements ActionListener {
 					else if (c.getCardName().equals(p)){
 						pCard = c;
 					}
-				boolean win = board.checkAccusation(rCard, pCard, wCard);
-				//handle win logic
-				if(win) {
-					JOptionPane message = new JOptionPane("Congratulations! You have won Clue!");
-					add(message);
-					System.exit(0);
-				}
-				
-				else { 
-					String sol = board.getSol().toString(); //easier to read as a var imo 
-					JOptionPane message = new JOptionPane("Unfortunately, you have lost Clue." + '\n' + "It was " + sol);
-					add(message);
-					System.exit(0);
-				}
+					
+					boolean win = board.checkAccusation(rCard, pCard, wCard);
+					//handle win logic
+					if(win) {
+						JOptionPane message = new JOptionPane("Congratulations! You have won Clue!");
+						add(message);
+						System.exit(0);
+					}
+					
+					else { 
+						String sol = board.getSol().toString(); //easier to read as a var imo 
+						JOptionPane message = new JOptionPane("Unfortunately, you have lost Clue." + '\n' + "It was " + sol);
+						add(message);
+						System.exit(0);
+					}
 					
 				}
 			}
