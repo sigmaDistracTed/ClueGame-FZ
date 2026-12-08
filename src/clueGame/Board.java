@@ -421,15 +421,18 @@ public class Board {
 		}
 		
 		Collections.shuffle(cardDeck);
-		Card room, person, weapon;
-		room = person = weapon = new Card();
-		//getting the solution cards with the new helper function
-		room = getSolutionCard(CardType.ROOM, cardDeck);
-		weapon = getSolutionCard(CardType.WEAPON, cardDeck);
-		person = getSolutionCard(CardType.PERSON, cardDeck);
-		
+
+		Card room = getSolutionCard(CardType.ROOM, cardDeck);
+		Card weapon = getSolutionCard(CardType.WEAPON, cardDeck);
+		Card person = getSolutionCard(CardType.PERSON, cardDeck);
+
 		//create solution with selected cards
 		theAnswer = new Solution(room, person, weapon);
+
+		// Remove solution cards from deck
+		cardDeck.remove(room);
+		cardDeck.remove(weapon);
+		cardDeck.remove(person);
 		
 		Set<Player> playerList = getPlayers();
 		
@@ -465,7 +468,7 @@ public class Board {
 				if(c == room || c == person || c == weapon) {
 					suggesting.updateSeen(c);
 					if(suggesting.equals(getHumanPlayer())) {
-						GameControlPanel.setGuessResult("Suggestion disproven by " + p.getName() + "with" + c.getCardName());
+						GameControlPanel.setGuessResult("Suggestion disproven by " + p.getName() + " with " + c.getCardName() + ".");
 					}
 					return c;
 				}
