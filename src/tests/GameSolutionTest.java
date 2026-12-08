@@ -131,9 +131,9 @@ Suggestion only human can disprove returns answer
 Suggestion that two players can disprove, 
 	correct player (based on starting with next player in list) returns answer
 */
-	Player sp = new ComputerPlayer("Suggesting", "White", 0,0);
-	Player p1 = new HumanPlayer("Player 1", "White", 0,0);
-	Player p2 = new ComputerPlayer("Player 2", "White", 0,0);
+	Player sp = new ComputerPlayer("Suggesting", "#FFFFFF", 0,0);
+	Player p1 = new HumanPlayer("Player 1", "#FFFFFF", 0,0);
+	Player p2 = new ComputerPlayer("Player 2", "#FFFFFF", 0,0);
 	
 	Set<Player> playerList = new HashSet<Player>();
 	playerList.add(sp);

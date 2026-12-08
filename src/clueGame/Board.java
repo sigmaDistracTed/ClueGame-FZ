@@ -1,5 +1,6 @@
 package clueGame;
 
+import java.awt.Color;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -337,6 +338,9 @@ public class Board {
 	// Begin new turn
 	public void beginTurn() {
 		Player player = getCurrentPlayer();
+
+		GameControlPanel.setGuessField();
+		GameControlPanel.setGuessResult();
 		currentRoll = (int) (Math.random() * 6) + 1;
 		calcTargets(getCell(player.getRow(), player.getCol()), currentRoll);
 		moveBlocked = targets.isEmpty();
@@ -344,6 +348,14 @@ public class Board {
 			BoardCell target = computer.selectTarget();
 			if (target != null) {
 				movePlayer(player, target);
+
+				if (target.isRoomCenter()) {
+					Solution suggestion = computer.createSuggestion();
+					GameControlPanel.setGuessField(suggestion.getPerson().getCardName(),
+						suggestion.getRoom().getCardName(), suggestion.getWeapon().getCardName(), player.getColor());
+
+					handleSuggestion(computer, getPlayers(), suggestion.getRoom(), suggestion.getPerson(), suggestion.getWeapon());
+				}
 			}
 			targets.clear();
 		}
@@ -429,6 +441,8 @@ public class Board {
 		//create solution with selected cards
 		theAnswer = new Solution(room, person, weapon);
 
+		System.out.println(theAnswer);
+
 		// Remove solution cards from deck
 		cardDeck.remove(room);
 		cardDeck.remove(weapon);
@@ -468,14 +482,16 @@ public class Board {
 				if(c == room || c == person || c == weapon) {
 					suggesting.updateSeen(c);
 					if(suggesting.equals(getHumanPlayer())) {
-						GameControlPanel.setGuessResult("Suggestion disproven by " + p.getName() + " with " + c.getCardName() + ".");
+						GameControlPanel.setGuessResult("Suggestion disproven by " + p.getName() + " with " + c.getCardName() + ".", p.getColor());
+					} else {
+						GameControlPanel.setGuessResult("Suggestion disproven.", p.getColor());
 					}
 					return c;
 				}
 			}
-			if(suggesting.equals(getHumanPlayer())) {
-				GameControlPanel.setGuessResult("No one can disprove your suggestion.");
-			}
+		}
+		if (suggesting.equals(getHumanPlayer())) {
+			GameControlPanel.setGuessResult("No one can disprove your suggestion.", Color.WHITE);
 		}
 		return null;
 	}

@@ -209,7 +209,10 @@ public class ModalBox extends JDialog {
 					}
 					
 				}
-				board.handleSuggestion(board.getHumanPlayer(), board.getPlayers(), rCard, pCard, wCard);
+				Player player = board.getHumanPlayer();
+				GameControlPanel.setGuessField(pCard.getCardName(), rCard.getCardName(),
+						wCard.getCardName(), player.getColor());
+				board.handleSuggestion(player, board.getPlayers(), rCard, pCard, wCard);
 				dispose();
 			}
 			else { 
@@ -221,31 +224,27 @@ public class ModalBox extends JDialog {
 				Card rCard = new Card(); 
 				Card wCard = new Card();
 				for (Card c : board.getCards()) {
-					if (c.getCardName().equals(r)){
+					if (c.getCardName().equals(r)) {
 						rCard = c;
-					}
-					else if (c.getCardName().equals(w)){
+					} else if (c.getCardName().equals(w)) {
 						wCard = c;
-					}
-					
-					else if (c.getCardName().equals(p)){
+					} else if (c.getCardName().equals(p)) {
 						pCard = c;
 					}
-					
-					boolean win = board.checkAccusation(rCard, pCard, wCard);
-					String message;
-					//handle win logic
-					if (win) {
-						message = "Congratulations! You have won Clue!";
-					} else {
-						Solution solution = board.getSol();
-						message = "Unfortunately, you have lost Clue.\nIt was " + solution.getPerson().getCardName()
+				}
+
+				boolean win = board.checkAccusation(rCard, pCard, wCard);
+				String message;
+				if (win) {
+					message = "Congratulations! You have won Clue!";
+				} else {
+					Solution solution = board.getSol();
+					message = "Unfortunately, you have lost Clue.\nIt was " + solution.getPerson().getCardName()
 						+ " in the " + solution.getRoom().getCardName()
 						+ " with the " + solution.getWeapon().getCardName() + ".";
-					}
-					JOptionPane.showMessageDialog(ModalBox.this, message);
-					System.exit(0);
 				}
+				JOptionPane.showMessageDialog(ModalBox.this, message);
+				System.exit(0);
 			}
 			 
 		}

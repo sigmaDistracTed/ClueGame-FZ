@@ -16,8 +16,10 @@ public class GameControlPanel extends JPanel {
     private final JTextField nameTF = new JTextField(12);
     private final JTextField rollTF = new JTextField(2);
     private final JLabel moveStatus = new JLabel();
-    private final JTextField guessField = new JTextField("No Guess!");
+    private static final JTextField guessField = new JTextField("No Guess!");
+    private static final Color guessFieldColor = new Color(255, 255, 255);
     private final static JTextField guessResultField = new JTextField("So you have nothing?");
+    private static final Color guessResultColor = new Color(255, 255, 255);
     private final JButton next = new JButton("Next Turn");
     private final JButton makeAccusation = new JButton("Make Accusation");
 
@@ -123,18 +125,31 @@ public class GameControlPanel extends JPanel {
         return nameTF.getText();
     }
 
-    public void setGuessField(String p, String r, String w) {
-        guessField.setText("It was " + p + " in the " + r + " with the " + w + "!");
+    public static void setGuessField(String person, String room, String weapon, Color color) {
+        guessField.setText("It was " + person + " in the " + room + " with the " + weapon + "!");
+        if (color != null) {
+            guessField.setBackground(color);
+            guessField.setForeground(Color.BLACK.equals(color) ? Color.WHITE : Color.BLACK);
+        }
     }
 
-    public void setGuessField() {
-        guessField.setText("No guess");
+    public static void setGuessField() {
+        guessField.setText("No guess.");
+        guessField.setBackground(Color.WHITE);
+        guessField.setForeground(Color.BLACK);
     }
 
-    public static void setGuessResult(String card) {
-        guessResultField.setText(card);
+    public static void setGuessResult(String message, Color color) {
+        guessResultField.setText(message);
+        if (color != null) {
+            guessResultField.setBackground(color);
+            guessResultField.setForeground(Color.BLACK.equals(color) ? Color.WHITE : Color.BLACK);
+        }
     }
 
+    public static void setGuessResult() {
+        setGuessResult("So you have nothing?", Color.WHITE);
+    }
     public static void main(String[] args) {
         ClueGame.main(args);
     }
