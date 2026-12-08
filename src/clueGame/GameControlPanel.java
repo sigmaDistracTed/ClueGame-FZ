@@ -57,6 +57,12 @@ public class GameControlPanel extends JPanel {
                 return; 
             }
             showCurrentTurn();
+            Player winner = board.getWinner();
+            if (winner != null) {
+                next.setEnabled(false);
+                JOptionPane.showMessageDialog(this, winner.getName() + " solved the case and won Clue!");
+                System.exit(0);
+            }
         });
 
         JPanel topHalf = new JPanel(new GridLayout(1, 4));

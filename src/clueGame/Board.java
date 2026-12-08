@@ -40,6 +40,7 @@ public class Board {
 	private int currentTurn = -1;
 	private int currentRoll;
 	private boolean moveBlocked;
+	private Player winner;
 
 	private static Board theInstance = new Board();
 
@@ -65,6 +66,7 @@ public class Board {
 		currentTurn = -1;
 		currentRoll = 0;
 		moveBlocked = false;
+		winner = null;
 
 		try {
 			loadSetupConfig();
@@ -309,6 +311,10 @@ public class Board {
 		return currentTurn < 0 ? null : turnOrder.get(currentTurn);
 	}
 
+	public Player getWinner() {
+		return winner;
+	}
+
 	// Get current roll
 	int getCurrentRoll() {
 		return currentRoll;
@@ -327,7 +333,7 @@ public class Board {
 
 	// Next turn
 	public boolean advanceTurn() {
-		if (currentTurn < 0 || isWaitingForHumanMove()) {
+		if (currentTurn < 0 || winner != null || isWaitingForHumanMove()) {
 			return false;
 		}
 		currentTurn = (currentTurn + 1) % turnOrder.size();
@@ -345,6 +351,17 @@ public class Board {
 		calcTargets(getCell(player.getRow(), player.getCol()), currentRoll);
 		moveBlocked = targets.isEmpty();
 		if (player instanceof ComputerPlayer computer) {
+			Solution accusation = computer.makeAccusation();
+			if (accusation != null && checkAccusation(accusation.getRoom(), accusation.getPerson(), accusation.getWeapon())) {
+				winner = computer;
+				targets.clear();
+				computer.setTurnFinished(true);
+				GameControlPanel.setGuessField(accusation.getPerson().getCardName(),
+						accusation.getRoom().getCardName(), accusation.getWeapon().getCardName(), computer.getColor());
+				GameControlPanel.setGuessResult(computer.getName() + " wins!", computer.getColor());
+				return;
+			}
+
 			BoardCell target = computer.selectTarget();
 			if (target != null) {
 				movePlayer(player, target);
@@ -440,8 +457,6 @@ public class Board {
 
 		//create solution with selected cards
 		theAnswer = new Solution(room, person, weapon);
-
-		System.out.println(theAnswer);
 
 		// Remove solution cards from deck
 		cardDeck.remove(room);
