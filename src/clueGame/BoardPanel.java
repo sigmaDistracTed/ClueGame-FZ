@@ -115,6 +115,7 @@ public class BoardPanel extends JPanel {
                 ModalBox suggestionBox = new ModalBox(true, roomName);
                 suggestionBox.setLocationRelativeTo(BoardPanel.this);
                 suggestionBox.setVisible(true);
+                repaint();
             }
         }
     }

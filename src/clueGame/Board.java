@@ -61,6 +61,7 @@ public class Board {
 	public void initialize() {
 		players.clear();
 		cards.clear();
+		roomMap.clear();
 		targets.clear();
 		turnOrder.clear();
 		currentTurn = -1;
@@ -487,6 +488,7 @@ public class Board {
 	}
 	
 	public Card handleSuggestion(Player suggesting, Set<Player> playerList, Card room, Card person, Card weapon) {
+		moveSuggestedPlayer(room, person);
 		for(Player p : playerList) {
 			if(p == suggesting) {
 				continue; //passes on to ensure suggestions show cards for other players only 
@@ -509,6 +511,29 @@ public class Board {
 			GameControlPanel.setGuessResult("No one can disprove your suggestion.", Color.WHITE);
 		}
 		return null;
+	}
+
+	private void moveSuggestedPlayer(Card roomCard, Card personCard) {
+		if (roomCard == null || roomCard.getCardType() != CardType.ROOM
+				|| personCard == null || personCard.getCardType() != CardType.PERSON) {
+			return;
+		}
+
+		Room room = null;
+		for (Room candidate : roomMap.values()) {
+			if (candidate.getCenterCell() != null
+					&& candidate.getName().equals(roomCard.getCardName())) {
+				room = candidate;
+				break;
+			}
+		}
+
+		for (Player player : players) {
+			if (player.getName().equals(personCard.getCardName())) {
+				movePlayer(player, room.getCenterCell());
+				return;
+			}
+		}
 	}
 
 	// Retrieves room name from character
