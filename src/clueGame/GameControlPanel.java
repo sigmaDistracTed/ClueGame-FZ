@@ -19,6 +19,7 @@ public class GameControlPanel extends JPanel {
     private final JTextField guessField = new JTextField("No Guess!");
     private final static JTextField guessResultField = new JTextField("So you have nothing?");
     private final JButton next = new JButton("Next Turn");
+    private final JButton makeAccusation = new JButton("Make Accusation");
 
     public GameControlPanel(PlayersPanel players) {
         this.players = players; //ensuring sprite matches current turn listed
@@ -38,8 +39,15 @@ public class GameControlPanel extends JPanel {
         rollPanel.add(moveStatus);
 
         //button for making an accusation -> will eventually call modal box 
-        JButton makeAccusation = new JButton("Make Accusation");
         makeAccusation.setEnabled(false);
+
+        // When pressed, will pop up accusation modal box
+        makeAccusation.addActionListener(e -> {
+        ModalBox accusationBox = new ModalBox(false, null);
+        accusationBox.setLocationRelativeTo(this);
+        accusationBox.setVisible(true);
+        });
+
         next.setEnabled(false);
         next.addActionListener(e -> {
             if (!board.advanceTurn()) { //brings up error box if turn isn't done
@@ -101,6 +109,13 @@ public class GameControlPanel extends JPanel {
         if (getParent() != null) {
             // The board and controls share the game's content pane.
             getParent().repaint();
+        }
+
+        // If it is the player's turn, allow an accusation
+        if (player instanceof HumanPlayer) {
+            makeAccusation.setEnabled(true);
+        } else {
+            makeAccusation.setEnabled(false);
         }
     }
 

@@ -4,7 +4,8 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
+import java.lang.reflect.Array;
+import java.util.Arrays;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -75,6 +76,10 @@ public class ModalBox extends JDialog {
 			
 			
 		}
+
+		rooms = Arrays.copyOf(rooms, ridx);
+		weapons = Arrays.copyOf(weapons, widx);
+		people = Arrays.copyOf(people, pidx);
 		
 		if(isSuggestion) {
 			setTitle("Make your suggestion!");
@@ -157,7 +162,9 @@ public class ModalBox extends JDialog {
 			weapon.setSelectedIndex(0);
 			
 			JButton confirm = new JButton("Confirm");
+			confirm.addActionListener(new ButtonListener());
 			JButton cancel = new JButton("Cancel");
+			cancel.addActionListener(e -> dispose());
 			
 			
 			add(pBox, BorderLayout.NORTH);
@@ -226,20 +233,18 @@ public class ModalBox extends JDialog {
 					}
 					
 					boolean win = board.checkAccusation(rCard, pCard, wCard);
+					String message;
 					//handle win logic
-					if(win) {
-						JOptionPane message = new JOptionPane("Congratulations! You have won Clue!");
-						add(message);
-						System.exit(0);
+					if (win) {
+						message = "Congratulations! You have won Clue!";
+					} else {
+						Solution solution = board.getSol();
+						message = "Unfortunately, you have lost Clue.\nIt was " + solution.getPerson().getCardName()
+						+ " in the " + solution.getRoom().getCardName()
+						+ " with the " + solution.getWeapon().getCardName() + ".";
 					}
-					
-					else { 
-						String sol = board.getSol().toString(); //easier to read as a var imo 
-						JOptionPane message = new JOptionPane("Unfortunately, you have lost Clue." + '\n' + "It was " + sol);
-						add(message);
-						System.exit(0);
-					}
-					
+					JOptionPane.showMessageDialog(ModalBox.this, message);
+					System.exit(0);
 				}
 			}
 			 
